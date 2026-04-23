@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <button onclick="getLocation()">取得</button>
+    <p id="result"></p>
+
+    <script>
+        function getLocation() {
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const lat = pos.coords.latitude;
+                const lon = pos.coords.longitude;
+
+                const res = await fetch(
+                    `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+                );
+                const data = await res.json();
+
+                document.getElementById("result").innerText =
+                    "あなたの住所は " + data.display_name + " です";
+            });
+        }
+    </script>
+</body>
+
+</html>
